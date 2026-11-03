@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Konverter XML Coretax</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Konverter Excel → XML Coretax</h1>
+      <p class="sub">Ubah data Excel menjadi file XML untuk diimpor ke Coretax DJP.</p>
+      <p class="privacy">🔒 File diproses di komputer Anda sendiri. Tidak ada data yang dikirim ke internet.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- LANGKAH 1 -->
+    <section class="card">
+      <h2><span class="num">1</span> Pilih jenis dokumen</h2>
+      <div id="formatList" class="formats" role="radiogroup" aria-label="Jenis dokumen"></div>
+      <div class="row">
+        <button id="btnTemplate" class="btn secondary" type="button">⬇ Unduh Template Excel</button>
+        <span class="muted">Belum punya template? Unduh, isi datanya, lalu simpan. Template resmi DJP juga bisa langsung dipakai.</span>
+      </div>
+    </section>
+
+    <!-- LANGKAH 2 -->
+    <section class="card">
+      <h2><span class="num">2</span> Pilih file Excel yang sudah diisi</h2>
+      <label id="drop" class="drop" tabindex="0">
+        <input id="file" type="file" accept=".xlsx,.xls,.xlsm,.ods" hidden>
+        <span class="drop-icon" aria-hidden="true">📄</span>
+        <span class="drop-main">Tarik file ke sini, atau <u>klik untuk memilih file</u></span>
+        <span class="drop-sub" id="fileName">Format .xlsx</span>
+      </label>
+      <details class="adv">
+        <summary>Pengaturan lanjutan</summary>
+        <label class="field">
+          <span id="tinLabel">NPWP Penjual</span>
+          <input id="tin" inputmode="numeric" maxlength="22" placeholder="Kosongkan = ambil dari sel C1 di Excel">
+        </label>
+      </details>
+    </section>
+
+    <!-- LANGKAH 3 -->
+    <section class="card" id="resultCard" hidden>
+      <h2><span class="num">3</span> Periksa hasil &amp; unduh XML</h2>
+      <div id="banner" class="banner"></div>
+      <div id="stats" class="stats"></div>
+
+      <div class="row">
+        <button id="btnXml" class="btn primary big" type="button">⬇ Unduh File XML</button>
+        <button id="btnIssues" class="btn secondary" type="button" hidden>⬇ Unduh Daftar Masalah (Excel)</button>
+      </div>
+
+      <div id="issuesBox" hidden>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-level="error" type="button">Kesalahan <b id="cntErr">0</b></button>
+          <button class="tab" data-level="warning" type="button">Peringatan <b id="cntWarn">0</b></button>
+          <button class="tab" data-level="info" type="button">Info <b id="cntInfo">0</b></button>
+        </div>
+        <div class="table-wrap">
+          <table class="issues">
+            <thead><tr><th>Sheet</th><th>Baris Excel</th><th>Kolom</th><th>Keterangan</th></tr></thead>
+            <tbody id="issuesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <details class="adv">
+        <summary>Lihat data yang terbaca</summary>
+        <div class="table-wrap"><table class="data" id="dataTable"></table></div>
+      </details>
+      <details class="adv">
+        <summary>Lihat isi XML</summary>
+        <pre id="xmlPreview" class="xml"></pre>
+      </details>
+    </section>
+
+    <section class="card help">
+      <h2>Cara impor ke Coretax</h2>
+      <ol>
+        <li>Login ke <b>coretaxdjp.pajak.go.id</b>.</li>
+        <li id="helpMenu">Buka menu <b>e-Faktur › Pajak Keluaran</b>.</li>
+        <li>Klik <b>Impor Data</b>, pilih file XML hasil unduhan, lalu <b>Unggah</b>.</li>
+        <li>Cek status di <b>Monitoring Impor</b>. Jika gagal, lihat pesan errornya lalu perbaiki di Excel dan konversi ulang.</li>
+      </ol>
+      <p class="muted small">Format XML dan daftar kode mengikuti template &amp; converter resmi DJP (pajak.go.id › Template XML). Jika Coretax menolak file karena ada perubahan format terbaru, hubungi pengelola tool ini.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/vendor/xlsx.full.min.js"></script>
+  <script src="js/refs.js"></script>
+  <script src="js/formats.js"></script>
+  <script src="js/converter.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
