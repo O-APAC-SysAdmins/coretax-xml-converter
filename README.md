@@ -1,7 +1,7 @@
 # Konverter Excel → XML Coretax
 
 Tool web sederhana untuk mengubah data Excel menjadi file XML yang bisa diimpor ke Coretax DJP.
-Semua proses berjalan **di browser**: data pajak tidak dikirim ke server mana pun, dan tool tetap jalan tanpa internet.
+Data aman: file Excel tidak di-upload ke mana-mana, semuanya diproses langsung di laptop/PC pengguna.
 
 | Jenis dokumen | Sheet Excel | Root XML | Menu Coretax |
 |---|---|---|---|

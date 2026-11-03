@@ -122,7 +122,7 @@
           if (!Number.isInteger(raw)) return { error: `harus berupa digit: ${raw}` };
           s = BigInt(Math.round(raw)).toString();
           if (s.length > 15) {
-            const msg = 'tersimpan sebagai angka di Excel; Excel hanya menyimpan 15 digit sehingga digit terakhir bisa berubah. Format kolom sebagai Text lalu ketik ulang';
+            const msg = 'kolom ini masih berformat angka di Excel, jadi digit terakhirnya bisa berubah (Excel cuma menyimpan 15 digit). Ubah format kolomnya jadi Text, lalu ketik ulang nomornya';
             if (f.len && f.len > 16) return { error: msg };
             warning = msg;
           }
@@ -150,7 +150,7 @@
       default: {
         const s = (raw instanceof Date ? parseDate(raw) : String(raw)).trim();
         if (f.pattern && !f.pattern.test(s)) return { error: `format tidak sesuai: "${s}"` };
-        if (f.known && !f.known.includes(s)) return { value: s, warning: `kode "${s}" tidak ada di daftar referensi DJP; pastikan kodenya benar` };
+        if (f.known && !f.known.includes(s)) return { value: s, warning: `kode "${s}" tidak ada di daftar kode DJP, coba dicek lagi` };
         return { value: s };
       }
     }
@@ -208,7 +208,7 @@
   function readTable(rows, def, issues, sheetName) {
     const hdr = locateHeader(rows, def.fields);
     if (hdr.score < 3) {
-      issues.push({ level: 'error', sheet: sheetName, msg: 'Baris judul kolom tidak ditemukan. Gunakan template dari tombol "Unduh Template" atau template resmi DJP.' });
+      issues.push({ level: 'error', sheet: sheetName, msg: 'Judul kolom tidak ditemukan. Pakai template dari tombol "Unduh Template Excel" atau template resmi DJP.' });
       return { headerRow: -1, records: [] };
     }
     const present = new Set(hdr.map.values());
@@ -499,7 +499,7 @@
     const tinRaw = !isBlank(opts.tin) ? opts.tin : findTin(hRows, format.tinAliases, head.headerRow);
     let tin = '';
     if (isBlank(tinRaw)) {
-      issues.push({ level: 'error', msg: `${format.tinLabel} tidak ditemukan di sheet "${hName}" (biasanya di sel C1). Isi di sana atau di Pengaturan lanjutan.` });
+      issues.push({ level: 'error', msg: `${format.tinLabel} belum diisi. Isi di sel C1 sheet "${hName}", atau di Pengaturan tambahan.` });
     } else {
       const r = parseValue({ type: 'digits', len: 16 }, tinRaw);
       if (r.error) issues.push({ level: 'error', field: format.tinLabel, msg: r.error });

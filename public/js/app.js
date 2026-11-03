@@ -5,7 +5,7 @@
   const C = window.CoretaxConverter;
   const $ = (id) => document.getElementById(id);
 
-  const LEVEL_LABEL = { error: 'Kesalahan', warning: 'Peringatan', info: 'Info' };
+  const LEVEL_LABEL = { error: 'Harus diperbaiki', warning: 'Perlu dicek', info: 'Catatan' };
 
   let current = FORMATS[0];
   let workbook = null;
@@ -68,7 +68,7 @@
   $('btnTemplate').addEventListener('click', () => {
     const wb = C.buildTemplate(XLSX, current);
     XLSX.writeFile(wb, `Template_${current.fileName}.xlsx`);
-    toast('Template diunduh. Isi datanya, simpan, lalu pilih filenya di langkah 2.');
+    toast('Template sudah diunduh. Isi datanya, simpan, lalu pilih filenya di langkah 2.');
   });
 
   // ---------- langkah 2: baca file ----------
@@ -88,13 +88,13 @@
       workbook = XLSX.read(buf, { type: 'array' });
     } catch (err) {
       workbook = null;
-      showFatal('File tidak bisa dibaca. Pastikan file berformat Excel (.xlsx) dan tidak sedang terkunci/terproteksi password.');
+      showFatal('File tidak bisa dibuka. Pastikan filenya Excel (.xlsx) dan tidak dikunci password.');
       return;
     }
     const detected = C.detectFormat(XLSX, workbook, FORMATS);
     if (detected && detected !== current) {
       selectFormat(detected.id, true);
-      toast(`Jenis dokumen terdeteksi otomatis: ${detected.name}`);
+      toast(`Jenis dokumen otomatis diganti ke ${detected.name}, sesuai isi file.`);
     }
     runConvert();
   }
@@ -154,15 +154,15 @@
     const banner = $('banner');
     if (cnt.error) {
       banner.className = 'banner err';
-      banner.innerHTML = `❌ Ada ${cnt.error} kesalahan yang harus diperbaiki di Excel sebelum XML bisa diunduh.
-        <small>Lihat daftar di bawah: setiap baris menunjukkan sheet, nomor baris Excel, dan kolom yang bermasalah. Setelah diperbaiki, simpan Excel lalu pilih ulang filenya.</small>`;
+      banner.innerHTML = `❌ Ada ${cnt.error} data yang harus diperbaiki dulu sebelum XML bisa diunduh.
+        <small>Di daftar bawah tertulis sheet, baris, dan kolom mana yang salah. Setelah diperbaiki, simpan file Excel-nya lalu pilih lagi filenya.</small>`;
     } else if (cnt.warning) {
       banner.className = 'banner warn';
-      banner.innerHTML = `⚠️ XML siap diunduh, tapi ada ${cnt.warning} peringatan. Mohon dicek dulu.
-        <small>Peringatan tidak menghalangi unduhan, tetapi bisa menyebabkan data salah atau ditolak Coretax.</small>`;
+      banner.innerHTML = `⚠️ XML sudah bisa diunduh, tapi ada ${cnt.warning} hal yang sebaiknya dicek dulu.
+        <small>Ini tidak menghalangi unduhan, tapi bisa membuat data salah atau ditolak Coretax.</small>`;
     } else {
       banner.className = 'banner ok';
-      banner.innerHTML = `✅ Data valid. File XML siap diunduh dan diimpor ke Coretax.
+      banner.innerHTML = `✅ Semua data sudah benar. File XML siap diunduh lalu diimpor ke Coretax.
         <small>${esc(r.format.tinLabel)}: ${esc(r.tin)}</small>`;
     }
 
@@ -176,7 +176,7 @@
     renderIssues();
     renderData();
     const xml = r.xml;
-    $('xmlPreview').textContent = xml.length > 200000 ? xml.slice(0, 200000) + '\n… (dipotong untuk tampilan)' : xml;
+    $('xmlPreview').textContent = xml.length > 200000 ? xml.slice(0, 200000) + '\n… (sisanya tidak ditampilkan, tapi tetap ada di file yang diunduh)' : xml;
     $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -216,18 +216,18 @@
     if (!result || result.errors) return;
     const name = `${result.format.fileName}_${result.tin}_${stamp()}.xml`;
     download(name, new Blob([result.xml], { type: 'application/xml;charset=utf-8' }));
-    toast(`Tersimpan: ${name}`);
+    toast(`File XML tersimpan: ${name} (cek folder Downloads)`);
   });
 
   $('btnIssues').addEventListener('click', () => {
-    const rows = [['Jenis', 'Sheet', 'Baris Excel', 'Kolom', 'Keterangan']].concat(
+    const rows = [['Status', 'Sheet', 'Baris', 'Kolom', 'Keterangan']].concat(
       result.issues.map((i) => [LEVEL_LABEL[i.level], i.sheet || '', i.row || '', i.field || '', i.msg]));
     const wb = XLSX.utils.book_new();
     const ws = XLSX.utils.aoa_to_sheet(rows);
     ws['!cols'] = [{ wch: 12 }, { wch: 14 }, { wch: 11 }, { wch: 24 }, { wch: 90 }];
-    XLSX.utils.book_append_sheet(wb, ws, 'Masalah');
+    XLSX.utils.book_append_sheet(wb, ws, 'Perbaikan');
     const base = lastFile ? lastFile.name.replace(/\.[^.]+$/, '') : 'data';
-    XLSX.writeFile(wb, `Daftar_Masalah_${base}.xlsx`);
+    XLSX.writeFile(wb, `Daftar_Perbaikan_${base}.xlsx`);
   });
 
   renderFormats();

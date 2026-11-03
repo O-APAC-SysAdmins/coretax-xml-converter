@@ -10,8 +10,8 @@
   <header class="top">
     <div class="wrap">
       <h1>Konverter Excel → XML Coretax</h1>
-      <p class="sub">Ubah data Excel menjadi file XML untuk diimpor ke Coretax DJP.</p>
-      <p class="privacy">🔒 File diproses di komputer Anda sendiri. Tidak ada data yang dikirim ke internet.</p>
+      <p class="sub">Ubah file Excel jadi file XML yang siap diimpor ke Coretax.</p>
+      <p class="privacy">🔒 Data aman: file Excel tidak di&#8209;upload ke mana&#8209;mana, semuanya diproses langsung di laptop/PC Anda.</p>
     </div>
   </header>
 
@@ -22,7 +22,7 @@
       <div id="formatList" class="formats" role="radiogroup" aria-label="Jenis dokumen"></div>
       <div class="row">
         <button id="btnTemplate" class="btn secondary" type="button">⬇ Unduh Template Excel</button>
-        <span class="muted">Belum punya template? Unduh, isi datanya, lalu simpan. Template resmi DJP juga bisa langsung dipakai.</span>
+        <span class="muted">Belum punya formatnya? Unduh template, isi datanya, lalu simpan. Template resmi dari DJP juga bisa dipakai.</span>
       </div>
     </section>
 
@@ -32,49 +32,49 @@
       <label id="drop" class="drop" tabindex="0">
         <input id="file" type="file" accept=".xlsx,.xls,.xlsm,.ods" hidden>
         <span class="drop-icon" aria-hidden="true">📄</span>
-        <span class="drop-main">Tarik file ke sini, atau <u>klik untuk memilih file</u></span>
-        <span class="drop-sub" id="fileName">Format .xlsx</span>
+        <span class="drop-main">Tarik file Excel ke sini, atau <u>klik untuk pilih file</u></span>
+        <span class="drop-sub" id="fileName">File .xlsx</span>
       </label>
       <details class="adv">
-        <summary>Pengaturan lanjutan</summary>
+        <summary>Pengaturan tambahan (opsional)</summary>
         <label class="field">
           <span id="tinLabel">NPWP Penjual</span>
-          <input id="tin" inputmode="numeric" maxlength="22" placeholder="Kosongkan = ambil dari sel C1 di Excel">
+          <input id="tin" inputmode="numeric" maxlength="22" placeholder="Biarkan kosong untuk pakai NPWP di sel C1">
         </label>
       </details>
     </section>
 
     <!-- LANGKAH 3 -->
     <section class="card" id="resultCard" hidden>
-      <h2><span class="num">3</span> Periksa hasil &amp; unduh XML</h2>
+      <h2><span class="num">3</span> Cek hasil &amp; unduh XML</h2>
       <div id="banner" class="banner"></div>
       <div id="stats" class="stats"></div>
 
       <div class="row">
         <button id="btnXml" class="btn primary big" type="button">⬇ Unduh File XML</button>
-        <button id="btnIssues" class="btn secondary" type="button" hidden>⬇ Unduh Daftar Masalah (Excel)</button>
+        <button id="btnIssues" class="btn secondary" type="button" hidden>⬇ Unduh Daftar Perbaikan (Excel)</button>
       </div>
 
       <div id="issuesBox" hidden>
         <div class="tabs" role="tablist">
-          <button class="tab active" data-level="error" type="button">Kesalahan <b id="cntErr">0</b></button>
-          <button class="tab" data-level="warning" type="button">Peringatan <b id="cntWarn">0</b></button>
-          <button class="tab" data-level="info" type="button">Info <b id="cntInfo">0</b></button>
+          <button class="tab active" data-level="error" type="button">Harus diperbaiki <b id="cntErr">0</b></button>
+          <button class="tab" data-level="warning" type="button">Perlu dicek <b id="cntWarn">0</b></button>
+          <button class="tab" data-level="info" type="button">Catatan <b id="cntInfo">0</b></button>
         </div>
         <div class="table-wrap">
           <table class="issues">
-            <thead><tr><th>Sheet</th><th>Baris Excel</th><th>Kolom</th><th>Keterangan</th></tr></thead>
+            <thead><tr><th>Sheet</th><th>Baris</th><th>Kolom</th><th>Keterangan</th></tr></thead>
             <tbody id="issuesBody"></tbody>
           </table>
         </div>
       </div>
 
       <details class="adv">
-        <summary>Lihat data yang terbaca</summary>
+        <summary>Lihat data yang terbaca dari Excel</summary>
         <div class="table-wrap"><table class="data" id="dataTable"></table></div>
       </details>
       <details class="adv">
-        <summary>Lihat isi XML</summary>
+        <summary>Lihat isi file XML</summary>
         <pre id="xmlPreview" class="xml"></pre>
       </details>
     </section>
@@ -85,9 +85,9 @@
         <li>Login ke <b>coretaxdjp.pajak.go.id</b>.</li>
         <li id="helpMenu">Buka menu <b>e-Faktur › Pajak Keluaran</b>.</li>
         <li>Klik <b>Impor Data</b>, pilih file XML hasil unduhan, lalu <b>Unggah</b>.</li>
-        <li>Cek status di <b>Monitoring Impor</b>. Jika gagal, lihat pesan errornya lalu perbaiki di Excel dan konversi ulang.</li>
+        <li>Cek statusnya di <b>Monitoring Impor</b>. Kalau gagal, baca pesan errornya, perbaiki di Excel, lalu ulangi dari langkah 2.</li>
       </ol>
-      <p class="muted small">Format XML dan daftar kode mengikuti template &amp; converter resmi DJP (pajak.go.id › Template XML). Jika Coretax menolak file karena ada perubahan format terbaru, hubungi pengelola tool ini.</p>
+      <p class="muted small">Format file dan daftar kode mengikuti template resmi dari DJP. Kalau Coretax menolak file karena ada perubahan aturan terbaru, hubungi tim IT atau pengelola tool ini.</p>
     </section>
   </main>
 
