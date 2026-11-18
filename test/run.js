@@ -49,7 +49,7 @@ function workbookFromXml(fmt, xml) {
 const canon = (xml) => xml.replace(/<\?xml[^>]*\?>/, '').replace(/>\s+</g, '><').trim();
 
 console.log('1. Sampel XML resmi DJP → Excel → XML (harus identik)');
-for (const id of ['faktur', 'bppu', 'bpmp', 'bp21']) {
+for (const id of ['faktur', 'bppu', 'bpmp', 'bp21', 'bpnr']) {
   ok(`${id}: hasil identik dengan sampel resmi`, () => {
     const fmt = byId(id);
     const official = fs.readFileSync(path.join(__dirname, 'fixtures', id + '.xml'), 'utf8');
@@ -169,14 +169,14 @@ ok('Faktur: kesalahan umum terdeteksi, tanpa error dobel, nomor baris tepat', ()
   assert.ok(!msgs.some((m) => m.startsWith('6 Nama Pembeli')), 'Nama boleh kosong untuk Passport');
 });
 
-ok('Bupot: aturan khusus (tarif otomatis, SP2D, masa pajak, paspor)', () => {
+ok('Bupot: aturan khusus (tarif otomatis, SP2D, masa pajak, paspor, SKD)', () => {
   const run = (id, rows) => {
     const fmt = byId(id);
     const L = fmt.header.fields.map((x) => x.label);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['NPWP Pemotong', '', '0012345678901000'], [], L,
       ...rows.map((o) => L.map((l) => (l in o ? o[l] : ''))),
-      L.map(() => ''), ['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '0', '0'], // baris kosong + kolom bantu rumus
+      L.map(() => ''), [...L.map(() => ''), '0', '0'], // baris kosong + kolom bantu rumus di kanan tabel
     ]), 'DATA');
     return C.convert(XLSX, roundtrip(wb), fmt);
   };
@@ -202,12 +202,36 @@ ok('Bupot: aturan khusus (tarif otomatis, SP2D, masa pajak, paspor)', () => {
   assert.strictEqual(r.records[0].data.Deemed, '50');
   assert.ok(e.some((m) => m.startsWith('5 Tarif') && m.includes('TER')), e.join('\n'));
   assert.strictEqual(e.length, 1, e.join('\n'));
+  const nr = { 'Masa Pajak': 3, 'Tahun Pajak': 2026, 'NPWP/TIN': 'TIN-USA-01', 'Nama Penerima Penghasilan': 'Contoh Inc', 'Kode Negara': 'United States of America (the)', 'Alamat Penerima Penghasilan': 'Contoh St 1', 'Kode Objek Pajak': '27-104-01', 'Penghasilan': 10000000, 'Jenis Dok. Referensi': 'Surat Tagihan', 'Nomor Dok. Referensi': 'X1', 'Tanggal Dok. Referensi': '01/03/2026', 'Tanggal Pemotongan': '15/03/2026' };
+  r = run('bpnr', [
+    nr,
+    { ...nr, 'Fasilitas': 'SKD', 'Tarif': 10 },
+    { ...nr, 'Kode Objek Pajak': '27-100-06' },
+    { ...nr, 'Tarif': 15, 'Kode Negara': 'IDN', 'Penghasilan': 0 },
+  ]);
+  e = errorsOf(r).map((i) => `${i.row} ${i.field}: ${i.msg}`);
+  const w = r.issues.filter((i) => i.level === 'warning').map((i) => `${i.row} ${i.field}: ${i.msg}`);
+  const [n1, n2] = r.records.map((x) => x.data);
+  assert.strictEqual(n1.Deemed, '100');
+  assert.strictEqual(n1.Rate, '20');
+  assert.strictEqual(n1.CounterpartCountry, 'USA');
+  assert.strictEqual(n1.Document, 'CommercialInvoice');
+  assert.strictEqual(n1.IDPlaceOfBusinessActivity, '0012345678901000000000');
+  assert.strictEqual(n2.TaxCertificate, 'COD');
+  assert.ok(e.some((m) => m.startsWith('5 Nomor Fasilitas')), e.join('\n'));
+  assert.ok(e.some((m) => m.startsWith('6 Deemed') && m.includes('5, 10, 25')), e.join('\n'));
+  assert.ok(e.some((m) => m.startsWith('7 Penghasilan') && m.includes('lebih dari 0')), e.join('\n'));
+  assert.strictEqual(e.length, 3, e.join('\n'));
+  assert.ok(!w.some((m) => m.startsWith('5 Tarif')), 'tarif SKD boleh beda:\n' + w.join('\n'));
+  assert.ok(w.some((m) => m.startsWith('7 Tarif')), w.join('\n'));
+  assert.ok(w.some((m) => m.startsWith('7 Kode Negara')), w.join('\n'));
+  assert.ok(r.xml.includes('<CounterpartDob xsi:nil="true"/>'));
 });
 
 if (process.env.DJP_DIR) {
   console.log('5. File Excel resmi DJP (' + process.env.DJP_DIR + ')');
   const files = fs.readdirSync(process.env.DJP_DIR).filter((n) => /\.xlsx$/i.test(n));
-  const expect = [[/faktur pk/i, 'faktur'], [/^bppu/i, 'bppu'], [/^bpmp/i, 'bpmp'], [/^bp21/i, 'bp21']];
+  const expect = [[/faktur pk/i, 'faktur'], [/^bppu/i, 'bppu'], [/^bpmp/i, 'bpmp'], [/^bp21/i, 'bp21'], [/^bpnr/i, 'bpnr']];
   for (const n of files) {
     const e = expect.find(([re]) => re.test(n));
     if (!e) continue;

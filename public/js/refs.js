@@ -5,9 +5,10 @@
   "faktur": "Sample Faktur PK Template v.1.6.1.xlsx",
   "bppu": "BPPU_Excel_to_XML_v.3.xlsx",
   "bpmp": "BPMP_Excel_to_XML_v.3.xlsx",
-  "bp21": "BP21_Excel_to_XML_v.4.xlsx"
+  "bp21": "BP21_Excel_to_XML_v.4.xlsx",
+  "bpnr": "BPNR Excel to XML v.2.xlsx"
  },
- "extracted": "2026-11-02",
+ "extracted": "2026-11-18",
  "faktur": {
   "trxCodes": [
    {
@@ -3001,6 +3002,1362 @@
    "K/1",
    "K/2",
    "K/3"
+  ]
+ },
+ "bpnr": {
+  "objects": [
+   {
+    "code": "27-101-01",
+    "name": "Dividen (PPh Pasal 26)",
+    "deemed": 100,
+    "rate": 20
+   },
+   {
+    "code": "27-100-04",
+    "name": "Keuntungan Karena Pembebasan Utang (PPh Pasal 26)",
+    "deemed": 100,
+    "rate": 20
+   },
+   {
+    "code": "27-100-05",
+    "name": "Penghasilan dari Penjualan atau Pengalihan Harta di Indonesia (PPh Pasal 26)",
+    "deemed": 25,
+    "rate": 20
+   },
+   {
+    "code": "27-100-06",
+    "name": "Premi Asuransi/Reasuransi (PPh Pasal 26)",
+    "deemed": 5,
+    "rate": 20
+   },
+   {
+    "code": "27-100-06",
+    "name": "Premi Asuransi/Reasuransi (PPh Pasal 26)",
+    "deemed": 10,
+    "rate": 20
+   },
+   {
+    "code": "27-100-06",
+    "name": "Premi Asuransi/Reasuransi (PPh Pasal 26)",
+    "deemed": 25,
+    "rate": 20
+   },
+   {
+    "code": "27-100-08",
+    "name": "Penghasilan dari Penjualan/Pengalihan Saham tidak di Bursa Efek (PPh Pasal 26)",
+    "deemed": 25,
+    "rate": 20
+   },
+   {
+    "code": "27-100-09",
+    "name": "Penjualan atau Pengalihan Saham Perusahaan Antara (Conduit Company atau Special Purpose Company)(PPh Pasal 26)",
+    "deemed": 25,
+    "rate": 20
+   },
+   {
+    "code": "27-105-01",
+    "name": "Penghasilan Kena Pajak BUT Setelah Pajak (PPh Pasal 26)",
+    "deemed": 100,
+    "rate": 20
+   },
+   {
+    "code": "27-107-01",
+    "name": "Bunga Pinjaman yang Diterima Wajib Pajak Dalam Negeri dan Bentuk Usaha Tetap Melalui Layanan Pinjam Meminjam Uang Berbasis Teknologi Informasi (PPh Pasal 26)",
+    "deemed": 100,
+    "rate": 20
+   },
+   {
+    "code": "28-499-02",
+    "name": "Penghasilan yang Diterima atau Diperoleh Sehubungan dengan Kerja Sama dengan Lembaga Pengelola Investasi (LPI)",
+    "deemed": 100,
+    "rate": 7.5
+   },
+   {
+    "code": "27-102-01",
+    "name": "Bunga Selain Bunga Obligasi (PPh Pasal 26)",
+    "deemed": 100,
+    "rate": 20
+   },
+   {
+    "code": "27-100-07",
+    "name": "Penghasilan dari Penjualan/Pengalihan Saham (PPh Pasal 26)",
+    "deemed": 100,
+    "rate": 20
+   },
+   {
+    "code": "27-100-03",
+    "name": "Pensiun dan pembayaran berkala lainnya (PPh Pasal 26)",
+    "deemed": 100,
+    "rate": 20
+   },
+   {
+    "code": "28-407-01",
+    "name": "Transaksi Penjualan Saham di Bursa Efek (Saham Pendiri)",
+    "deemed": 100,
+    "rate": 0.5
+   },
+   {
+    "code": "28-406-01",
+    "name": "Transaksi Penjualan Saham di Bursa Efek (Bukan Saham Pendiri)",
+    "deemed": 100,
+    "rate": 0.1
+   },
+   {
+    "code": "28-408-01",
+    "name": "Transaksi Penjualan Saham Milik Perusahaan Modal Ventura Tidak di Bursa Efek",
+    "deemed": 100,
+    "rate": 0.1
+   },
+   {
+    "code": "28-403-02",
+    "name": "Persewaan Tanah dan/atau Bangunan",
+    "deemed": 100,
+    "rate": 10
+   },
+   {
+    "code": "28-409-22",
+    "name": "Pekerjaan Konstruksi yang Dilakukan oleh Penyedia Jasa yang Memiliki Sertifikat Badan Usaha Kualifikasi Kecil atau Sertifikat Kompetensi Kerja untuk Usaha Orang Perseorangan",
+    "deemed": 100,
+    "rate": 1.75
+   },
+   {
+    "code": "28-409-23",
+    "name": "Pekerjaan Konstruksi yang Dilakukan oleh Penyedia Jasa yang Tidak Memiliki Sertifikat Badan Usaha Atau Sertifikat Kompetensi Kerja untuk Usaha Orang Perseorangan",
+    "deemed": 100,
+    "rate": 4
+   },
+   {
+    "code": "28-409-24",
+    "name": "Pekerjaan Konstruksi yang Dilakukan oleh Penyedia Jasa yang Memiliki Sertifikat Selain Sertifikat Badan Usaha Kualifikasi Kecil atau Sertifikat Kompetensi Kerja untuk Usaha Orang Perseorangan",
+    "deemed": 100,
+    "rate": 2.65
+   },
+   {
+    "code": "28-409-25",
+    "name": "Pekerjaan Konstruksi Terintegrasi yang Dilakukan oleh Penyedia Jasa yang Memiliki Sertifikat Badan Usaha",
+    "deemed": 100,
+    "rate": 2.65
+   },
+   {
+    "code": "27-102-03",
+    "name": "Bunga Obligasi (PPh Pasal 26)",
+    "deemed": 100,
+    "rate": 10
+   },
+   {
+    "code": "28-409-26",
+    "name": "Pekerjaan Konstruksi Terintegrasi yang Dilakukan oleh Penyedia Jasa yang Tidak Memiliki Sertifikat Badan Usaha",
+    "deemed": 100,
+    "rate": 4
+   },
+   {
+    "code": "28-409-27",
+    "name": "Jasa Konsultansi Konstruksi yang Dilakukan oleh Penyedia Jasa yang Memiliki Sertifikat Badan Usaha atau Sertifikat Kompetensi Kerja untuk Usaha Orang Perseorangan",
+    "deemed": 100,
+    "rate": 3.5
+   },
+   {
+    "code": "28-409-28",
+    "name": "Jasa Konsultansi Konstruksi yang Dilakukan oleh Penyedia Jasa yang Tidak Memiliki Sertifikat Badan Usaha atau Sertifikat Kompetensi Kerja untuk Usaha Orang Perseorangan",
+    "deemed": 100,
+    "rate": 6
+   },
+   {
+    "code": "28-409-08",
+    "name": "Jasa Konstruksi Berupa Jasa Perencanaan Konstruksi (Dengan Kualifikasi Usaha)",
+    "deemed": 100,
+    "rate": 4
+   },
+   {
+    "code": "28-409-09",
+    "name": "Jasa Konstruksi Berupa Jasa Perencanaan Konstruksi (Tanpa Kualifikasi Usaha)",
+    "deemed": 100,
+    "rate": 6
+   },
+   {
+    "code": "28-409-10",
+    "name": "Jasa Konstruksi Berupa Jasa Pelaksanaan Konstruksi (Kualifikasi Usaha Kecil)",
+    "deemed": 100,
+    "rate": 2
+   },
+   {
+    "code": "28-409-11",
+    "name": "Jasa Konstruksi Berupa Jasa Pelaksanaan Konstruksi (Kualifikasi Usaha Menengah dan Besar)",
+    "deemed": 100,
+    "rate": 3
+   },
+   {
+    "code": "28-409-12",
+    "name": "Jasa Konstruksi Berupa Jasa Pelaksanaan Konstruksi (Tanpa Kualifikasi Usaha)",
+    "deemed": 100,
+    "rate": 4
+   },
+   {
+    "code": "28-409-13",
+    "name": "Jasa Konstruksi Berupa Jasa Pengawasan Konstruksi (Dengan Kualifikasi Usaha)",
+    "deemed": 100,
+    "rate": 4
+   },
+   {
+    "code": "28-409-14",
+    "name": "Jasa Konstruksi Berupa Jasa Pengawasan Konstruksi (Tanpa Kualifikasi Usaha)",
+    "deemed": 100,
+    "rate": 6
+   },
+   {
+    "code": "27-103-01",
+    "name": "Royalti (PPh Pasal 26)",
+    "deemed": 100,
+    "rate": 20
+   },
+   {
+    "code": "28-411-01",
+    "name": "Imbalan yang Dibayarkan/Terutang kepada Perusahaan Pelayaran dan/atau Penerbangan Luar Negeri Sehubungan dengan Pengangkutan Orang dan/atau Barang (Selain Berdasarkan Perjanjian Charter)",
+    "deemed": 100,
+    "rate": 2.64
+   },
+   {
+    "code": "27-100-10",
+    "name": "Sewa dan Penghasilan Lain Sehubungan dengan Penggunaan Harta Sehubungan Pelaksanaan Proyek Pemerintah yang Dibiayai Hibah atau Pinjaman Luar Negeri (PPh Pasal 26)",
+    "deemed": 100,
+    "rate": 20
+   },
+   {
+    "code": "27-100-11",
+    "name": "Penghasilan dari Penjualan atau Pengalihan Harta di Indonesia sehubungan pelaksanaan proyek pemerintah yang dibiayai Hibah atau Pinjaman Luar Negeri (PPh Pasal 26)",
+    "deemed": 100,
+    "rate": 20
+   },
+   {
+    "code": "27-103-02",
+    "name": "Royalti dalam rangka pelaksanaan proyek pemerintah yang dibiayai Hibah atau Pinjaman Luar Negeri (PPh Pasal 26)",
+    "deemed": 100,
+    "rate": 20
+   },
+   {
+    "code": "27-104-02",
+    "name": "Imbalan Sehubungan dengan Jasa, Pekerjaan dan Kegiatan dalam rangka pelaksanaan proyek pemerintah yang dibiayai Hibah atau Pinjaman Luar Negeri (PPh Pasal 26)",
+    "deemed": 100,
+    "rate": 20
+   },
+   {
+    "code": "27-100-01",
+    "name": "Sewa dan Penghasilan Lain Sehubungan dengan Penggunaan Harta (PPh Pasal 26)",
+    "deemed": 100,
+    "rate": 20
+   },
+   {
+    "code": "27-104-01",
+    "name": "Imbalan Sehubungan dengan Jasa, Pekerjaan dan Kegiatan",
+    "deemed": 100,
+    "rate": 20
+   },
+   {
+    "code": "27-100-02",
+    "name": "Hadiah dan Penghargaan (PPh Pasal 26)",
+    "deemed": 100,
+    "rate": 20
+   },
+   {
+    "code": "28-405-02",
+    "name": "Hadiah Undian",
+    "deemed": 100,
+    "rate": 25
+   },
+   {
+    "code": "27-102-02",
+    "name": "Premi Swap dan Transaksi Lindung Nilai Lainnya (PPh Pasal 26)",
+    "deemed": 100,
+    "rate": 20
+   }
+  ],
+  "certificates": [
+   {
+    "code": "N/A",
+    "name": "Tanpa Fasilitas"
+   },
+   {
+    "code": "COD",
+    "name": "Surat Keterangan Domisili (SKD)"
+   },
+   {
+    "code": "ETC",
+    "name": "Fasilitas Lainnya"
+   },
+   {
+    "code": "DTP",
+    "name": "Ditanggung Pemerintah"
+   }
+  ],
+  "govOpts": [
+   {
+    "code": "N/A",
+    "name": "-"
+   },
+   {
+    "code": "Imprest",
+    "name": "Uang Persediaan"
+   },
+   {
+    "code": "Direct",
+    "name": "Pembayaran Langsung"
+   }
+  ],
+  "documents": [
+   {
+    "code": "Announcement",
+    "name": "Pengumuman"
+   },
+   {
+    "code": "CommercialInvoice",
+    "name": "Surat Tagihan"
+   },
+   {
+    "code": "Contract",
+    "name": "Kontrak"
+   },
+   {
+    "code": "CurrentAccount",
+    "name": "Jasa Giro"
+   },
+   {
+    "code": "Decree",
+    "name": "Decree"
+   },
+   {
+    "code": "DeedOfEngagement",
+    "name": "Akta Perjanjian"
+   },
+   {
+    "code": "DeedOfGeneral",
+    "name": "Akta RUPS"
+   },
+   {
+    "code": "Other",
+    "name": "Lainnya"
+   },
+   {
+    "code": "OtherFacilityDoc",
+    "name": "Dokumen Fasilitas Lainnya"
+   },
+   {
+    "code": "PaymentProof",
+    "name": "Bukti Pembayaran"
+   },
+   {
+    "code": "StatementLetter",
+    "name": "Surat Pernyataan"
+   },
+   {
+    "code": "TaxInvoice",
+    "name": "Faktur Pajak"
+   },
+   {
+    "code": "TaxRegulationDoc",
+    "name": "Dokumen Perpajakan"
+   },
+   {
+    "code": "TradeConfirmation",
+    "name": "Trade Confirmation"
+   }
+  ],
+  "countries": [
+   {
+    "code": "ABW",
+    "name": "Aruba"
+   },
+   {
+    "code": "AFG",
+    "name": "Afghanistan"
+   },
+   {
+    "code": "AGO",
+    "name": "Angola"
+   },
+   {
+    "code": "AIA",
+    "name": "Anguilla"
+   },
+   {
+    "code": "ALA",
+    "name": "Åland Islands"
+   },
+   {
+    "code": "ALB",
+    "name": "Albania"
+   },
+   {
+    "code": "AND",
+    "name": "Andorra"
+   },
+   {
+    "code": "ARE",
+    "name": "United Arab Emirates (the)"
+   },
+   {
+    "code": "ARG",
+    "name": "Argentina"
+   },
+   {
+    "code": "ARM",
+    "name": "Armenia"
+   },
+   {
+    "code": "ASM",
+    "name": "American Samoa"
+   },
+   {
+    "code": "ATA",
+    "name": "Antarctica"
+   },
+   {
+    "code": "ATF",
+    "name": "French Southern Territories (the)"
+   },
+   {
+    "code": "ATG",
+    "name": "Antigua and Barbuda"
+   },
+   {
+    "code": "AUS",
+    "name": "Australia"
+   },
+   {
+    "code": "AUT",
+    "name": "Austria"
+   },
+   {
+    "code": "AZE",
+    "name": "Azerbaijan"
+   },
+   {
+    "code": "BDI",
+    "name": "Burundi"
+   },
+   {
+    "code": "BEL",
+    "name": "Belgium"
+   },
+   {
+    "code": "BEN",
+    "name": "Benin"
+   },
+   {
+    "code": "BES",
+    "name": "Bonaire, Sint Eustatius and Saba"
+   },
+   {
+    "code": "BFA",
+    "name": "Burkina Faso"
+   },
+   {
+    "code": "BGD",
+    "name": "Bangladesh"
+   },
+   {
+    "code": "BGR",
+    "name": "Bulgaria"
+   },
+   {
+    "code": "BHR",
+    "name": "Bahrain"
+   },
+   {
+    "code": "BHS",
+    "name": "Bahamas (the)"
+   },
+   {
+    "code": "BIH",
+    "name": "Bosnia and Herzegovina"
+   },
+   {
+    "code": "BLM",
+    "name": "Saint Barthélemy"
+   },
+   {
+    "code": "BLR",
+    "name": "Belarus"
+   },
+   {
+    "code": "BLZ",
+    "name": "Belize"
+   },
+   {
+    "code": "BMU",
+    "name": "Bermuda"
+   },
+   {
+    "code": "BOL",
+    "name": "Bolivia (Plurinational State of)"
+   },
+   {
+    "code": "BRA",
+    "name": "Brazil"
+   },
+   {
+    "code": "BRB",
+    "name": "Barbados"
+   },
+   {
+    "code": "BRN",
+    "name": "Brunei Darussalam"
+   },
+   {
+    "code": "BTN",
+    "name": "Bhutan"
+   },
+   {
+    "code": "BVT",
+    "name": "Bouvet Island"
+   },
+   {
+    "code": "BWA",
+    "name": "Botswana"
+   },
+   {
+    "code": "CAF",
+    "name": "Central African Republic (the)"
+   },
+   {
+    "code": "CAN",
+    "name": "Canada"
+   },
+   {
+    "code": "CCK",
+    "name": "Cocos (Keeling) Islands (the)"
+   },
+   {
+    "code": "CHE",
+    "name": "Switzerland"
+   },
+   {
+    "code": "CHL",
+    "name": "Chile"
+   },
+   {
+    "code": "CHN",
+    "name": "China"
+   },
+   {
+    "code": "CIV",
+    "name": "Côte d'Ivoire"
+   },
+   {
+    "code": "CMR",
+    "name": "Cameroon"
+   },
+   {
+    "code": "COD",
+    "name": "Congo (the Democratic Republic of the)"
+   },
+   {
+    "code": "COG",
+    "name": "Congo (the)"
+   },
+   {
+    "code": "COK",
+    "name": "Cook Islands (the)"
+   },
+   {
+    "code": "COL",
+    "name": "Colombia"
+   },
+   {
+    "code": "COM",
+    "name": "Comoros (the)"
+   },
+   {
+    "code": "CPV",
+    "name": "Cabo Verde"
+   },
+   {
+    "code": "CRI",
+    "name": "Costa Rica"
+   },
+   {
+    "code": "CUB",
+    "name": "Cuba"
+   },
+   {
+    "code": "CUW",
+    "name": "Curaçao"
+   },
+   {
+    "code": "CXR",
+    "name": "Christmas Island"
+   },
+   {
+    "code": "CYM",
+    "name": "Cayman Islands (the)"
+   },
+   {
+    "code": "CYP",
+    "name": "Cyprus"
+   },
+   {
+    "code": "CZE",
+    "name": "Czechia"
+   },
+   {
+    "code": "DEU",
+    "name": "Germany"
+   },
+   {
+    "code": "DJI",
+    "name": "Djibouti"
+   },
+   {
+    "code": "DMA",
+    "name": "Dominica"
+   },
+   {
+    "code": "DNK",
+    "name": "Denmark"
+   },
+   {
+    "code": "DOM",
+    "name": "Dominican Republic (the)"
+   },
+   {
+    "code": "DZA",
+    "name": "Algeria"
+   },
+   {
+    "code": "ECU",
+    "name": "Ecuador"
+   },
+   {
+    "code": "EGY",
+    "name": "Egypt"
+   },
+   {
+    "code": "ERI",
+    "name": "Eritrea"
+   },
+   {
+    "code": "ESH",
+    "name": "Western Sahara"
+   },
+   {
+    "code": "ESP",
+    "name": "Spain"
+   },
+   {
+    "code": "EST",
+    "name": "Estonia"
+   },
+   {
+    "code": "ETH",
+    "name": "Ethiopia"
+   },
+   {
+    "code": "FIN",
+    "name": "Finland"
+   },
+   {
+    "code": "FJI",
+    "name": "Fiji"
+   },
+   {
+    "code": "FLK",
+    "name": "Falkland Islands (the) [Malvinas]"
+   },
+   {
+    "code": "FRA",
+    "name": "France"
+   },
+   {
+    "code": "FRO",
+    "name": "Faroe Islands (the)"
+   },
+   {
+    "code": "FSM",
+    "name": "Micronesia (Federated States of)"
+   },
+   {
+    "code": "GAB",
+    "name": "Gabon"
+   },
+   {
+    "code": "GBR",
+    "name": "United Kingdom of Great Britain and Northern Ireland (the)"
+   },
+   {
+    "code": "GEO",
+    "name": "Georgia"
+   },
+   {
+    "code": "GGY",
+    "name": "Guernsey"
+   },
+   {
+    "code": "GHA",
+    "name": "Ghana"
+   },
+   {
+    "code": "GIB",
+    "name": "Gibraltar"
+   },
+   {
+    "code": "GIN",
+    "name": "Guinea"
+   },
+   {
+    "code": "GLP",
+    "name": "Guadeloupe"
+   },
+   {
+    "code": "GMB",
+    "name": "Gambia (the)"
+   },
+   {
+    "code": "GNB",
+    "name": "Guinea-Bissau"
+   },
+   {
+    "code": "GNQ",
+    "name": "Equatorial Guinea"
+   },
+   {
+    "code": "GRC",
+    "name": "Greece"
+   },
+   {
+    "code": "GRD",
+    "name": "Grenada"
+   },
+   {
+    "code": "GRL",
+    "name": "Greenland"
+   },
+   {
+    "code": "GTM",
+    "name": "Guatemala"
+   },
+   {
+    "code": "GUF",
+    "name": "French Guiana"
+   },
+   {
+    "code": "GUM",
+    "name": "Guam"
+   },
+   {
+    "code": "GUY",
+    "name": "Guyana"
+   },
+   {
+    "code": "HKG",
+    "name": "Hong Kong"
+   },
+   {
+    "code": "HMD",
+    "name": "Heard Island and McDonald Islands"
+   },
+   {
+    "code": "HND",
+    "name": "Honduras"
+   },
+   {
+    "code": "HRV",
+    "name": "Croatia"
+   },
+   {
+    "code": "HTI",
+    "name": "Haiti"
+   },
+   {
+    "code": "HUN",
+    "name": "Hungary"
+   },
+   {
+    "code": "IDN",
+    "name": "Indonesia"
+   },
+   {
+    "code": "IMN",
+    "name": "Isle of Man"
+   },
+   {
+    "code": "IND",
+    "name": "India"
+   },
+   {
+    "code": "IOT",
+    "name": "British Indian Ocean Territory (the)"
+   },
+   {
+    "code": "IRL",
+    "name": "Ireland"
+   },
+   {
+    "code": "IRN",
+    "name": "Iran (Islamic Republic of)"
+   },
+   {
+    "code": "IRQ",
+    "name": "Iraq"
+   },
+   {
+    "code": "ISL",
+    "name": "Iceland"
+   },
+   {
+    "code": "ISR",
+    "name": "Israel"
+   },
+   {
+    "code": "ITA",
+    "name": "Italy"
+   },
+   {
+    "code": "JAM",
+    "name": "Jamaica"
+   },
+   {
+    "code": "JEY",
+    "name": "Jersey"
+   },
+   {
+    "code": "JOR",
+    "name": "Jordan"
+   },
+   {
+    "code": "JPN",
+    "name": "Japan"
+   },
+   {
+    "code": "KAZ",
+    "name": "Kazakhstan"
+   },
+   {
+    "code": "KEN",
+    "name": "Kenya"
+   },
+   {
+    "code": "KGZ",
+    "name": "Kyrgyzstan"
+   },
+   {
+    "code": "KHM",
+    "name": "Cambodia"
+   },
+   {
+    "code": "KIR",
+    "name": "Kiribati"
+   },
+   {
+    "code": "KNA",
+    "name": "Saint Kitts and Nevis"
+   },
+   {
+    "code": "KOR",
+    "name": "Korea (the Republic of)"
+   },
+   {
+    "code": "KWT",
+    "name": "Kuwait"
+   },
+   {
+    "code": "LAO",
+    "name": "Lao People's Democratic Republic (the)"
+   },
+   {
+    "code": "LBN",
+    "name": "Lebanon"
+   },
+   {
+    "code": "LBR",
+    "name": "Liberia"
+   },
+   {
+    "code": "LBY",
+    "name": "Libya"
+   },
+   {
+    "code": "LCA",
+    "name": "Saint Lucia"
+   },
+   {
+    "code": "LIE",
+    "name": "Liechtenstein"
+   },
+   {
+    "code": "LKA",
+    "name": "Sri Lanka"
+   },
+   {
+    "code": "LSO",
+    "name": "Lesotho"
+   },
+   {
+    "code": "LTU",
+    "name": "Lithuania"
+   },
+   {
+    "code": "LUX",
+    "name": "Luxembourg"
+   },
+   {
+    "code": "LVA",
+    "name": "Latvia"
+   },
+   {
+    "code": "MAC",
+    "name": "Macao"
+   },
+   {
+    "code": "MAF",
+    "name": "Saint Martin (French part)"
+   },
+   {
+    "code": "MAR",
+    "name": "Morocco"
+   },
+   {
+    "code": "MCO",
+    "name": "Monaco"
+   },
+   {
+    "code": "MDA",
+    "name": "Moldova (the Republic of)"
+   },
+   {
+    "code": "MDG",
+    "name": "Madagascar"
+   },
+   {
+    "code": "MDV",
+    "name": "Maldives"
+   },
+   {
+    "code": "MEX",
+    "name": "Mexico"
+   },
+   {
+    "code": "MHL",
+    "name": "Marshall Islands (the)"
+   },
+   {
+    "code": "MKD",
+    "name": "Republic of North Macedonia"
+   },
+   {
+    "code": "MLI",
+    "name": "Mali"
+   },
+   {
+    "code": "MLT",
+    "name": "Malta"
+   },
+   {
+    "code": "MMR",
+    "name": "Myanmar"
+   },
+   {
+    "code": "MNE",
+    "name": "Montenegro"
+   },
+   {
+    "code": "MNG",
+    "name": "Mongolia"
+   },
+   {
+    "code": "MNP",
+    "name": "Northern Mariana Islands (the)"
+   },
+   {
+    "code": "MOZ",
+    "name": "Mozambique"
+   },
+   {
+    "code": "MRT",
+    "name": "Mauritania"
+   },
+   {
+    "code": "MSR",
+    "name": "Montserrat"
+   },
+   {
+    "code": "MTQ",
+    "name": "Martinique"
+   },
+   {
+    "code": "MUS",
+    "name": "Mauritius"
+   },
+   {
+    "code": "MWI",
+    "name": "Malawi"
+   },
+   {
+    "code": "MYS",
+    "name": "Malaysia"
+   },
+   {
+    "code": "MYT",
+    "name": "Mayotte"
+   },
+   {
+    "code": "NAM",
+    "name": "Namibia"
+   },
+   {
+    "code": "NCL",
+    "name": "New Caledonia"
+   },
+   {
+    "code": "NER",
+    "name": "Niger (the)"
+   },
+   {
+    "code": "NFK",
+    "name": "Norfolk Island"
+   },
+   {
+    "code": "NGA",
+    "name": "Nigeria"
+   },
+   {
+    "code": "NIC",
+    "name": "Nicaragua"
+   },
+   {
+    "code": "NIU",
+    "name": "Niue"
+   },
+   {
+    "code": "NLD",
+    "name": "Netherlands (the)"
+   },
+   {
+    "code": "NOR",
+    "name": "Norway"
+   },
+   {
+    "code": "NPL",
+    "name": "Nepal"
+   },
+   {
+    "code": "NRU",
+    "name": "Nauru"
+   },
+   {
+    "code": "NZL",
+    "name": "New Zealand"
+   },
+   {
+    "code": "OMN",
+    "name": "Oman"
+   },
+   {
+    "code": "PAK",
+    "name": "Pakistan"
+   },
+   {
+    "code": "PAN",
+    "name": "Panama"
+   },
+   {
+    "code": "PCN",
+    "name": "Pitcairn"
+   },
+   {
+    "code": "PER",
+    "name": "Peru"
+   },
+   {
+    "code": "PHL",
+    "name": "Philippines (the)"
+   },
+   {
+    "code": "PLW",
+    "name": "Palau"
+   },
+   {
+    "code": "PNG",
+    "name": "Papua New Guinea"
+   },
+   {
+    "code": "POL",
+    "name": "Poland"
+   },
+   {
+    "code": "PRI",
+    "name": "Puerto Rico"
+   },
+   {
+    "code": "PRK",
+    "name": "Korea (the Democratic People's Republic of)"
+   },
+   {
+    "code": "PRT",
+    "name": "Portugal"
+   },
+   {
+    "code": "PRY",
+    "name": "Paraguay"
+   },
+   {
+    "code": "PSE",
+    "name": "Palestine, State of"
+   },
+   {
+    "code": "PYF",
+    "name": "French Polynesia"
+   },
+   {
+    "code": "QAT",
+    "name": "Qatar"
+   },
+   {
+    "code": "REU",
+    "name": "Réunion"
+   },
+   {
+    "code": "ROU",
+    "name": "Romania"
+   },
+   {
+    "code": "RUS",
+    "name": "Russian Federation (the)"
+   },
+   {
+    "code": "RWA",
+    "name": "Rwanda"
+   },
+   {
+    "code": "SAU",
+    "name": "Saudi Arabia"
+   },
+   {
+    "code": "SDN",
+    "name": "Sudan (the)"
+   },
+   {
+    "code": "SEN",
+    "name": "Senegal"
+   },
+   {
+    "code": "SGP",
+    "name": "Singapore"
+   },
+   {
+    "code": "SGS",
+    "name": "South Georgia and the South Sandwich Islands"
+   },
+   {
+    "code": "SHN",
+    "name": "Saint Helena, Ascension and Tristan da Cunha"
+   },
+   {
+    "code": "SJM",
+    "name": "Svalbard and Jan Mayen"
+   },
+   {
+    "code": "SLB",
+    "name": "Solomon Islands"
+   },
+   {
+    "code": "SLE",
+    "name": "Sierra Leone"
+   },
+   {
+    "code": "SLV",
+    "name": "El Salvador"
+   },
+   {
+    "code": "SMR",
+    "name": "San Marino"
+   },
+   {
+    "code": "SOM",
+    "name": "Somalia"
+   },
+   {
+    "code": "SPM",
+    "name": "Saint Pierre and Miquelon"
+   },
+   {
+    "code": "SRB",
+    "name": "Serbia"
+   },
+   {
+    "code": "SSD",
+    "name": "South Sudan"
+   },
+   {
+    "code": "STP",
+    "name": "Sao Tome and Principe"
+   },
+   {
+    "code": "SUR",
+    "name": "Suriname"
+   },
+   {
+    "code": "SVK",
+    "name": "Slovakia"
+   },
+   {
+    "code": "SVN",
+    "name": "Slovenia"
+   },
+   {
+    "code": "SWE",
+    "name": "Sweden"
+   },
+   {
+    "code": "SWZ",
+    "name": "Eswatini"
+   },
+   {
+    "code": "SXM",
+    "name": "Sint Maarten (Dutch part)"
+   },
+   {
+    "code": "SYC",
+    "name": "Seychelles"
+   },
+   {
+    "code": "SYR",
+    "name": "Syrian Arab Republic"
+   },
+   {
+    "code": "TCA",
+    "name": "Turks and Caicos Islands (the)"
+   },
+   {
+    "code": "TCD",
+    "name": "Chad"
+   },
+   {
+    "code": "TGO",
+    "name": "Togo"
+   },
+   {
+    "code": "THA",
+    "name": "Thailand"
+   },
+   {
+    "code": "TJK",
+    "name": "Tajikistan"
+   },
+   {
+    "code": "TKL",
+    "name": "Tokelau"
+   },
+   {
+    "code": "TKM",
+    "name": "Turkmenistan"
+   },
+   {
+    "code": "TLS",
+    "name": "Timor-Leste"
+   },
+   {
+    "code": "TON",
+    "name": "Tonga"
+   },
+   {
+    "code": "TTO",
+    "name": "Trinidad and Tobago"
+   },
+   {
+    "code": "TUN",
+    "name": "Tunisia"
+   },
+   {
+    "code": "TUR",
+    "name": "Turkey"
+   },
+   {
+    "code": "TUV",
+    "name": "Tuvalu"
+   },
+   {
+    "code": "TWN",
+    "name": "Taiwan (Province of China)"
+   },
+   {
+    "code": "TZA",
+    "name": "Tanzania, United Republic of"
+   },
+   {
+    "code": "UGA",
+    "name": "Uganda"
+   },
+   {
+    "code": "UKR",
+    "name": "Ukraine"
+   },
+   {
+    "code": "UMI",
+    "name": "United States Minor Outlying Islands (the)"
+   },
+   {
+    "code": "URY",
+    "name": "Uruguay"
+   },
+   {
+    "code": "USA",
+    "name": "United States of America (the)"
+   },
+   {
+    "code": "UZB",
+    "name": "Uzbekistan"
+   },
+   {
+    "code": "VAT",
+    "name": "Holy See (the)"
+   },
+   {
+    "code": "VCT",
+    "name": "Saint Vincent and the Grenadines"
+   },
+   {
+    "code": "VEN",
+    "name": "Venezuela (Bolivarian Republic of)"
+   },
+   {
+    "code": "VGB",
+    "name": "Virgin Islands (British)"
+   },
+   {
+    "code": "VIR",
+    "name": "Virgin Islands (U.S.)"
+   },
+   {
+    "code": "VNM",
+    "name": "Viet Nam"
+   },
+   {
+    "code": "VUT",
+    "name": "Vanuatu"
+   },
+   {
+    "code": "WLF",
+    "name": "Wallis and Futuna"
+   },
+   {
+    "code": "WSM",
+    "name": "Samoa"
+   },
+   {
+    "code": "YEM",
+    "name": "Yemen"
+   },
+   {
+    "code": "ZAF",
+    "name": "South Africa"
+   },
+   {
+    "code": "ZMB",
+    "name": "Zambia"
+   },
+   {
+    "code": "ZWE",
+    "name": "Zimbabwe"
+   }
   ]
  }
 };

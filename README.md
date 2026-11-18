@@ -9,10 +9,11 @@ Data aman: file Excel tidak di-upload ke mana-mana, semuanya diproses langsung d
 | Bupot Unifikasi (BPPU) | `DATA` | `BpuBulk` | eBupot › BPPU |
 | Bupot PPh 21 Pegawai Tetap (BPMP) | `DATA` | `MmPayrollBulk` | eBupot › BPMP |
 | Bupot PPh 21 Bukan Pegawai Tetap (BP21) | `DATA` | `Bp21Bulk` | eBupot › BP21 |
+| Bupot PPh 26 Non Residen (BPNR) | `DATA` | `BPNRBulk` | eBupot › BPNR |
 
 Struktur XML dan daftar kode mengikuti template & converter resmi DJP
 ([pajak.go.id › Template XML](https://www.pajak.go.id/en/node/112031)). Hasil konversi tool ini sudah diuji
-identik dengan sampel XML resmi DJP untuk keempat jenis dokumen.
+identik dengan sampel XML resmi DJP untuk kelima jenis dokumen.
 
 ## Untuk pengguna (tim finance)
 
@@ -28,7 +29,8 @@ Yang dibantu otomatis:
 - **Faktur**: DPP, DPP Nilai Lain (11/12 untuk kode 04), PPN, dan PPnBM dihitung bila dikosongkan. Satuan boleh ditulis dengan nama (mis. `Unit`, `Kilogram`). Keterangan Tambahan / Cap Fasilitas boleh ditulis nomornya saja (`2` → `TD.00502`).
 - **BPPU**: Tarif diisi dari referensi Kode Objek Pajak bila kosong.
 - **BP21**: Deemed (dan tarif tetap, bila ada) diisi dari referensi Kode Objek Pajak.
-- Nilai seperti `NIK`, `Paspor`, `Surat Tagihan`, `Kontrak`, `Tanpa Fasilitas` otomatis diubah ke kode resmi.
+- **BPNR**: Deemed dan Tarif diisi dari referensi Kode Objek Pajak bila kosong. Fasilitas boleh ditulis `SKD` (→ `COD`), negara boleh ditulis namanya (mis. `Singapore` → `SGP`). NPWP/TIN penerima luar negeri boleh berisi huruf.
+- Nilai seperti `NIK`, `Paspor`, `Surat Tagihan`, `Kontrak`, `Tanpa Fasilitas`, `SKD` otomatis diubah ke kode resmi.
 
 Tips: kolom NPWP / NIK / ID TKU harus berformat **Text**. Kalau tersimpan sebagai angka, Excel memotongnya menjadi 15 digit. Template sudah diatur begitu. Kalau menyalin dari file lain, gunakan *Paste Values*.
 
@@ -56,8 +58,10 @@ DJP_DIR=/folder/file-djp node test/run.js # + uji file Excel resmi DJP
 2. Perbarui daftar kode:
    ```bash
    node tools/extract-refs.js --faktur "Sample Faktur PK Template v.X.xlsx" \
-     --bppu "BPPU Excel to XML v.X.xlsx" --bpmp "BPMP Excel to XML v.X.xlsx" --bp21 "BP21 Excel to XML v.X.xlsx"
+     --bppu "BPPU Excel to XML v.X.xlsx" --bpmp "BPMP Excel to XML v.X.xlsx" --bp21 "BP21 Excel to XML v.X.xlsx" \
+     --bpnr "BPNR Excel to XML v.X.xlsx"
    ```
+   Cukup sebutkan file yang berubah. Jenis yang tidak disebut tetap memakai daftar lama di `refs.js`.
 3. Kalau ada kolom/tag baru, tambahkan di `public/js/formats.js` dengan urutan sesuai sampel XML DJP, lalu ganti `test/fixtures/*.xml` dengan sampel terbaru.
 4. Jalankan tes.
 

@@ -424,6 +424,38 @@
           if (a.length) h.info(`diisi otomatis: ${a.join(', ')}`);
         },
       },
+      bpnr: {
+        header(rec, ctx, issues, fmt) {
+          const h = makeHelpers(rec, fmt, issues);
+          const { d } = h;
+          const auto = [fillIdtku(h, 'IDPlaceOfBusinessActivity', ctx.tin, 'ID TKU Pemotong')];
+          // satu kode bisa punya beberapa pilihan deemed (mis. 27-100-06: 5/10/25)
+          const refs = REFS.bpnr.objects.filter((x) => x.code === d.TaxObjectCode);
+          const options = (k) => [...new Set(refs.map((x) => x[k]).filter((v) => typeof v === 'number'))];
+          // DJP: hanya SKD (COD) dan fasilitas lainnya (ETC) yang boleh berbeda dari referensi
+          const free = d.TaxCertificate === 'COD' || d.TaxCertificate === 'ETC';
+          [['Deemed', 'deemed', 'Deemed'], ['Rate', 'rate', 'Tarif']].forEach(([key, k, name]) => {
+            const opts = options(k);
+            if (d[key] === '' && h.ok(key)) {
+              if (opts.length === 1) { d[key] = fmtNum(opts[0]); auto.push(`${name} ${d[key]}%`); }
+              else h.err(key, opts.length ? `wajib diisi (pilihan untuk ${d.TaxObjectCode}: ${opts.join(', ')})` : 'wajib diisi');
+            } else if (d[key] !== '' && opts.length && !free && !opts.includes(Number(d[key]))) {
+              h.warn(key, `${name.toLowerCase()} ${d[key]}% berbeda dengan referensi ${opts.join('/')}% untuk ${d.TaxObjectCode}. Tanpa fasilitas SKD/lainnya, Coretax bisa menolaknya`);
+            }
+          });
+          // XSD: Penghasilan, Deemed, dan Tarif harus lebih dari 0
+          ['GrossIncome', 'Deemed', 'Rate'].forEach((key) => {
+            if (d[key] !== '' && h.ok(key) && Number(d[key]) <= 0) h.err(key, 'harus lebih dari 0');
+          });
+          if (d.TaxCertificate === 'COD' && !d.CounterpartReceiptNumber) h.err('CounterpartReceiptNumber', 'wajib diisi nomor tanda terima SKD bila Fasilitas = COD (SKD)');
+          else if (d.TaxCertificate !== 'COD' && d.CounterpartReceiptNumber) h.warn('CounterpartReceiptNumber', 'hanya dipakai untuk Fasilitas COD (SKD); pastikan Fasilitas sudah benar');
+          if (d.CounterpartCountry === 'IDN') h.warn('CounterpartCountry', 'BPNR untuk penerima luar negeri; negara IDN biasanya salah isi');
+          if (d.GovTreasurerOpt === 'Direct' && !d.SP2DNumber) h.err('SP2DNumber', 'wajib diisi bila Opsi Pembayaran = Direct');
+          checkPeriod(h);
+          const a = auto.filter(Boolean);
+          if (a.length) h.info(`diisi otomatis: ${a.join(', ')}`);
+        },
+      },
     };
   }
 

@@ -6,6 +6,7 @@
  *   - BPPU      : BPPU Excel to XML v.3.xlsx (XSD tertanam) + bppu.xml
  *   - BPMP      : BPMP Excel to XML v.3.xlsx (XSD tertanam) + bpmp.xml
  *   - BP21      : BP21 Excel to XML v.4.xlsx (XSD tertanam) + bp21.xml
+ *   - BPNR      : BPNR Excel to XML v.2.xlsx (XSD tertanam) + bpnr.xml
  * Daftar kode (satuan, negara, kode objek pajak, dst.) ada di js/refs.js.
  *
  * Setiap field:
@@ -239,6 +240,59 @@
         { title: 'Fasilitas', cols: ['Kode', 'Nama'], rows: REFS.bp21.certificates.map((x) => [x.code, x.name]) },
         { title: 'Jenis Dokumen Referensi', cols: ['Kode', 'Nama'], rows: REFS.bp21.documents.map((x) => [x.code, x.name]) },
         { title: 'Status PTKP', cols: ['Kode'], rows: REFS.bp21.ptkp.map((x) => [x]) },
+      ],
+    },
+
+    // ------------------------------------------------------------------ BPNR
+    {
+      id: 'bpnr',
+      name: 'Bupot PPh 26 Non Residen (BPNR)',
+      desc: 'Bukti Potong PPh 26 untuk penerima penghasilan luar negeri: dividen, bunga, royalti, jasa, dll.',
+      menu: 'eBupot › BPNR › Impor Data',
+      root: 'BPNRBulk',
+      rootAttrs: { 'xmlns:xsi': XSI },
+      emptyStyle: 'nil',
+      tinLabel: 'NPWP Pemotong',
+      tinAliases: ['NPWP Pemotong'],
+      fileName: 'BPNR',
+      header: {
+        sheet: 'DATA',
+        sheetAliases: ['DATA'],
+        templateHeaderRow: 3,
+        listTag: 'ListOfBPNR',
+        itemTag: 'BPNR',
+        fields: [
+          { key: 'TaxPeriodMonth', label: 'Masa Pajak', type: 'int', required: true, min: 1, max: 12, sample: '11' },
+          { key: 'TaxPeriodYear', label: 'Tahun Pajak', type: 'int', required: true, min: 2024, max: 2100, sample: '2026' },
+          { key: 'CounterpartTin', label: 'NPWP/TIN', aliases: ['TIN', 'TIN Penerima'], type: 'text', required: true, sample: 'TIN-SGP-0001', hint: 'Nomor pajak (TIN) penerima di negaranya, boleh berisi huruf dan tanda hubung. Untuk SKD harus sama dengan yang tertulis di SKD' },
+          { key: 'CounterpartReceiptNumber', label: 'Nomor Fasilitas', aliases: ['Nomor SKD', 'Nomor Tanda Terima SKD'], type: 'text', sample: '', hint: 'Nomor tanda terima SKD WPLN. Wajib bila Fasilitas = COD (SKD)' },
+          { key: 'CounterpartName', label: 'Nama Penerima Penghasilan', type: 'text', required: true, sample: 'Contoh Pte Ltd' },
+          { key: 'CounterpartCountry', label: 'Kode Negara', aliases: ['Negara'], type: 'enum', values: codes(REFS.bpnr.countries), synonyms: byName(REFS.bpnr.countries), required: true, sample: 'SGP', hint: 'Kode negara 3 huruf, mis. SGP, USA, JPN. Lihat sheet REF' },
+          { key: 'CounterpartAddress', label: 'Alamat Penerima Penghasilan', type: 'text', required: true, sample: 'Contoh Street 1, Singapore' },
+          { key: 'CounterpartDob', label: 'Tanggal Lahir', type: 'date', sample: '', hint: 'Untuk penerima orang pribadi' },
+          { key: 'CounterpartBirthCity', label: 'Tempat Lahir', type: 'text', sample: '', hint: 'Untuk penerima orang pribadi' },
+          { key: 'CounterpartPassport', label: 'No. Paspor', aliases: ['Nomor Paspor', 'No. Passport', 'Nomor Passport'], type: 'text', sample: '', hint: 'Untuk penerima orang pribadi' },
+          { key: 'CounterpartKitas', label: 'No. Kitas', aliases: ['Nomor Kitas', 'KITAS'], type: 'text', sample: '', hint: 'Untuk penerima orang pribadi yang punya KITAS' },
+          { key: 'TaxCertificate', label: 'Fasilitas', type: 'enum', values: codes(REFS.bpnr.certificates), synonyms: Object.assign(byName(REFS.bpnr.certificates), { 'Tanpa Fasilitas': 'N/A', '-': 'N/A', SKD: 'COD', 'SKD WPLN': 'COD', 'P3B': 'COD', Lainnya: 'ETC' }), def: 'N/A', sample: 'N/A', hint: 'N/A = tanpa fasilitas, COD = SKD (tarif P3B), ETC = fasilitas lainnya, DTP = ditanggung pemerintah' },
+          { key: 'TaxObjectCode', label: 'Kode Objek Pajak', type: 'text', required: true, pattern: KOP, known: codes(REFS.bpnr.objects), sample: '27-104-01', hint: 'Format 99-999-99, umumnya 27-xxx-xx. Lihat sheet REF' },
+          { key: 'GrossIncome', label: 'Penghasilan', aliases: ['Penghasilan Bruto', 'Penghasilan Kotor'], type: 'decimal', required: true, sample: '10000000', hint: 'Penghasilan bruto dalam rupiah' },
+          { key: 'Deemed', label: 'Deemed', aliases: ['Norma'], type: 'decimal', sample: '', hint: 'Persentase penghasilan neto (mis. 100, 25). Kosongkan = sesuai Kode Objek Pajak' },
+          { key: 'Rate', label: 'Tarif', type: 'decimal', sample: '', hint: 'Persen. Kosongkan = tarif sesuai Kode Objek Pajak (umumnya 20). Isi tarif P3B bila memakai SKD' },
+          { key: 'Document', label: 'Jenis Dok. Referensi', aliases: ['Jenis Dokumen Referensi'], type: 'enum', values: codes(REFS.bpnr.documents), synonyms: DOC_SYNONYMS, required: true, sample: 'CommercialInvoice', hint: 'mis. CommercialInvoice (tagihan), Contract, PaymentProof. Lihat sheet REF' },
+          { key: 'DocumentNumber', label: 'Nomor Dok. Referensi', aliases: ['Nomor Dokumen Referensi'], type: 'text', required: true, sample: 'INV/2026/0001' },
+          { key: 'DocumentDate', label: 'Tanggal Dok. Referensi', aliases: ['Tanggal Dokumen Referensi'], type: 'date', required: true, sample: '02/11/2026' },
+          { key: 'GovTreasurerOpt', label: 'Opsi Pembayaran (IP)', aliases: ['Opsi Pembayaran'], type: 'enum', values: codes(REFS.bpnr.govOpts), synonyms: byName(REFS.bpnr.govOpts), def: 'N/A', sample: 'N/A', hint: 'Khusus instansi pemerintah (Imprest/Direct); selain itu N/A' },
+          { key: 'SP2DNumber', label: 'Nomor SP2D (IP)', aliases: ['Nomor SP2D'], type: 'text', sample: '', hint: 'Wajib bila Opsi Pembayaran = Direct' },
+          { key: 'WithholdingDate', label: 'Tanggal Pemotongan', type: 'date', required: true, sample: '02/11/2026', hint: 'Tidak boleh sebelum masa/tahun pajak' },
+          { key: 'IDPlaceOfBusinessActivity', label: 'ID TKU Pemotong', type: 'digits', len: 22, sample: '', hint: 'Kosongkan = NPWP Pemotong + 000000' },
+        ],
+      },
+      refSheets: [
+        { title: 'Kode Objek Pajak', cols: ['Kode', 'Nama Objek Pajak', 'Deemed (%)', 'Tarif (%)'], rows: REFS.bpnr.objects.map((x) => [x.code, x.name, x.deemed, x.rate]) },
+        { title: 'Fasilitas', cols: ['Kode', 'Nama'], rows: REFS.bpnr.certificates.map((x) => [x.code, x.name]) },
+        { title: 'Jenis Dokumen Referensi', cols: ['Kode', 'Nama'], rows: REFS.bpnr.documents.map((x) => [x.code, x.name]) },
+        { title: 'Opsi Pembayaran (IP)', cols: ['Kode', 'Nama'], rows: REFS.bpnr.govOpts.map((x) => [x.code, x.name]) },
+        { title: 'Kode Negara', cols: ['Kode', 'Negara'], rows: REFS.bpnr.countries.map((x) => [x.code, x.name]) },
       ],
     },
   ];

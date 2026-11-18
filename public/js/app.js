@@ -134,10 +134,12 @@
       bppu: (x) => d(x).TaxBase,
       bpmp: (x) => d(x).Gross,
       bp21: (x) => Number(d(x).Gross) * Number(d(x).Deemed || 100) / 100,
+      bpnr: (x) => Number(d(x).GrossIncome) * Number(d(x).Deemed || 100) / 100,
     }[r.format.id];
+    const shown = { bppu: (x) => d(x).TaxBase, bpnr: (x) => d(x).GrossIncome }[r.format.id] || ((x) => d(x).Gross);
     return [
       ['Jumlah bukti potong', recs.length],
-      [r.format.id === 'bppu' ? 'Total DPP' : 'Total penghasilan bruto', rupiah(sum(recs, (x) => (r.format.id === 'bppu' ? d(x).TaxBase : d(x).Gross)))],
+      [r.format.id === 'bppu' ? 'Total DPP' : 'Total penghasilan bruto', rupiah(sum(recs, shown))],
       ['Perkiraan total PPh', rupiah(sum(recs, (x) => Number(base(x)) * Number(d(x).Rate) / 100))],
     ];
   }
