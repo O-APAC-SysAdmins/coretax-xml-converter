@@ -1,4 +1,2 @@
-node_modules/
 .DS_Store
-.wrangler/
-*.log
+.claude/settings.local.json
